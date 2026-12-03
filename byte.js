@@ -66,7 +66,7 @@
       var pct = (utf8 / limit) * 100;
       gaugeFill.style.width = Math.min(pct, 100) + "%";
       gaugeFill.classList.toggle("is-over", left < 0);
-      out.left.innerHTML = (left < 0 ? "−" : "") + T.fmtNumber(Math.abs(left)) + (left < 0 ? "<small>B 초과</small>" : "<small>B 남음</small>");
+      out.left.innerHTML = (left < 0 ? "−" : "") + T.fmtNumber(Math.abs(left)) + " " + (left < 0 ? "<small>B 초과</small>" : "<small>B 남음</small>");
       out.left.classList.toggle("is-over", left < 0);
       gaugeLine.innerHTML = "기준 <strong>" + T.fmtNumber(limit) + "B</strong> · 현재 <strong>" +
         T.fmtNumber(utf8) + "B</strong> (" + Math.round(pct) + "%)";

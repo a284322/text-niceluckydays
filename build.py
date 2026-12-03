@@ -10,7 +10,7 @@ SITE = "글자수 상자"
 HOST = "https://text.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "")
-CSS_VER = "2026-12-04d"
+CSS_VER = "2026-12-04e"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
