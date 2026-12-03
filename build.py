@@ -10,7 +10,7 @@ SITE = "글자수 상자"
 HOST = "https://text.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "")
-CSS_VER = "2026-12-04g"
+CSS_VER = "2026-12-04h"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
@@ -19,7 +19,8 @@ FAMILY = [
     ("🔮", "운세", "https://fortune.niceluckydays.com/", "fortune"),
     ("🧠", "게임", "https://game.niceluckydays.com/", "game"),
     ("✨", "이모지", "https://emoji.niceluckydays.com/", "emoji"),
-    ("✍️", "글자수", HOST + "/", "text"),
+    ("✍️", "글자수", "https://text.niceluckydays.com/", "text"),
+    ("🧪", "테스트", "https://test.niceluckydays.com/", "test"),
 ]
 
 NAV = [
