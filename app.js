@@ -178,7 +178,7 @@
       out.manuscript.innerHTML = "";
       out.manuscript.appendChild(document.createTextNode(manuscript ? manuscript.toFixed(1) : "0.0"));
       var small = document.createElement("small");
-      small.textContent = "매(" + manuscriptUp + "장)";
+      small.textContent = "매 · " + manuscriptUp + "장";
       out.manuscript.appendChild(small);
     }
     setText(out.read, fmtDuration((withSpace / 500) * 60));
