@@ -10,7 +10,7 @@ SITE = "글자수 상자"
 HOST = "https://text.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "")
-CSS_VER = "2026-12-04e"
+CSS_VER = "2026-12-04f"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
@@ -850,15 +850,15 @@ PAGES = {
         "텍스트 변환기, 빈 줄 제거, 중복 줄 제거, 공백 정리, html 태그 제거, 대소문자 변환, 줄바꿈 변환, 무료 텍스트 정리",
         CV_LD, CV_BODY, "convert"),
     "about.html": page(
-        "사이트 소개 – 글자수 상자 | 무료 글자수·바이트·줄바꿈 도구",
+        "무료 글자수·바이트·줄바꿈 도구 소개 – 글자수 상자",
         "글자수 상자는 글자수 세기, 바이트 계산, 인스타 줄바꿈, 텍스트 정리를 한곳에 모은 무료 도구입니다. 회원가입·설치 없이 쓰고 입력한 글은 서버로 보내지 않습니다.",
         "/about.html",
         "글자수 상자, 무료 글자 도구, 사이트 소개",
         '{"@context":"https://schema.org","@type":"AboutPage","url":"https://text.niceluckydays.com/about.html","name":"사이트 소개"}',
         ABOUT_BODY, "about"),
     "privacy.html": page(
-        "개인정보처리방침 – 글자수 상자",
-        "글자수 상자는 회원가입을 받지 않고 입력한 글을 서버로 보내지 않습니다. 쿠키·광고·방문 통계 처리 방침을 안내합니다.",
+        "개인정보처리방침 – 무료 글자수 상자",
+        "무료 글자수 상자는 회원가입을 받지 않고 입력한 글을 서버로 보내지 않습니다. 쿠키·광고·방문 통계 처리 방침을 안내합니다.",
         "/privacy.html",
         "개인정보처리방침, 글자수 상자",
         '{"@context":"https://schema.org","@type":"WebPage","url":"https://text.niceluckydays.com/privacy.html","name":"개인정보처리방침"}',
