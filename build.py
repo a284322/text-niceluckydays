@@ -10,7 +10,7 @@ SITE = "글자수 상자"
 HOST = "https://text.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "")
-CSS_VER = "2026-12-04h"
+CSS_VER = "2026-12-04m"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
@@ -73,6 +73,20 @@ def site_header(active):
   </div>
 </header>""" % (family_bar("text"), SITE, SITE, "".join(nav))
 
+
+COUPANG_BANNER = '''<section class="coupang-banner" aria-label="쿠팡 골드박스 특가 안내">
+  <div class="container">
+    <a class="coupang-banner-inner" href="https://link.coupang.com/a/jcfRvK0oFg" target="_blank" rel="sponsored noopener noreferrer">
+      <div class="cb-copy">
+        <span class="cb-eyebrow">🛍️ 쿠팡 골드박스</span>
+        <span class="cb-title">오늘의 특가, 여기서 바로 보세요</span>
+        <span class="cb-desc">매일 바뀌는 골드박스 특가 상품을 쿠팡에서 바로 확인할 수 있어요.</span>
+      </div>
+      <span class="cb-btn">특가 보러 가기 →</span>
+    </a>
+    <p class="cb-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>'''
 
 FOOTER = """<footer class="site-footer">
   <div class="container footer-inner">
@@ -164,6 +178,7 @@ def page(title, desc, path, keywords, ld, body, active, scripts=""):
     html = head(title, desc, path, keywords, ld)
     html += site_header(active) + "\n\n"
     html += body
+    html += "\n\n" + COUPANG_BANNER
     html += "\n\n" + FOOTER
     html += '\n<script src="app.js?v=%s"></script>\n%s</body>\n</html>\n' % (CSS_VER, scripts)
     return html
