@@ -445,12 +445,22 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 7
 }
 
 /* ---------- 광고 슬롯 ---------- */
+/* .ad-slot 이 flex 라서 <ins class="adsbygoogle"> 가 내용 없는 flex 항목이 되고,
+   폭이 auto 로 계산돼 0px 로 접히면 애드센스가 광고를 그리지 못한다.
+   <ins> 에 폭 100% 를 직접 주고 줄어들지 않게 고정한다. */
 .ad-slot {
   margin: 26px 0 0;
   min-height: 90px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.ad-slot ins.adsbygoogle {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  margin: 0 auto;
 }
 .ad-slot .ad-label {
   font-size: 10.5px;
