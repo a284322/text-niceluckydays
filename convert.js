@@ -83,6 +83,7 @@
   }
 
   function render() {
+    document.dispatchEvent(new Event("nld:clear"));
     var result = input.value ? transform(input.value) : "";
     if (outBox) outBox.textContent = result;
 
@@ -132,7 +133,8 @@
     copyBtn.addEventListener("click", function () {
       var result = render();
       if (!result) return T.flashButton(copyBtn, "복사할 결과 없음");
-      T.copyText(result).then(function () { T.flashButton(copyBtn, "✓ 복사했어요"); });
+      T.copyText(result).then(function () { T.flashButton(copyBtn, "✓ 복사했어요");
+        if (outBox && outBox.textContent === result) document.dispatchEvent(new Event("nld:copied")); });
     });
   }
   if (useBtn) {
