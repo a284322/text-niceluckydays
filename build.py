@@ -882,6 +882,13 @@ for name, html in PAGES.items():
             html = html.replace('</head>', '  <link rel="stylesheet" href="reading-guide.css?v=20261214">\n</head>')
             html = html.replace('</body>', '<script src="reading-guide.js?v=20261214"></script>\n</body>')
             html = html.replace('src="convert.js?v=', 'src="convert.js?v=guide-')
+        # 12월 쿠팡 파트너스 시범 운영. 지정한 페이지에만 한 곳씩 표시한다.
+        partner_before = {'index.html': '<section class="section container" id="faq"', 'convert.html': '<section class="container">\n  <div class="ad-slot"'}.get(name)
+        if partner_before:
+            if html.count(partner_before) != 1:
+                raise ValueError("광고 위치 확인 필요 " + name)
+            html = html.replace('</head>', '<link rel="stylesheet" href="partner-feature.css?v=261214">\n' + '</head>')
+            html = html.replace(partner_before, '<aside id="nld-partner" aria-label="쿠팡 파트너스 광고" hidden></aside>\n<script defer src="partner-feature.js?v=261214"></script>\n' + partner_before)
         f.write(html)
     print("wrote", name, len(html))
 
