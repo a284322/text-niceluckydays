@@ -327,6 +327,19 @@ HOME_BODY = """<main id="main">
   </div>
 </section>
 
+<section class="section container" aria-labelledby="exampleTitle">
+  <div class="section-head">
+    <h2 id="exampleTitle">두 줄로 쓴 도시 이름은 몇 자일까요?</h2>
+    <p>아래 예문에서 도시 이름과 영문 사이를 한 칸씩 띄웠습니다. 마지막 B 뒤에는 줄바꿈이 없습니다.</p>
+  </div>
+  <div class="guide-grid">
+    <div class="guide-item"><h3>두 줄 예문</h3><textarea readonly aria-label="복사할 두 줄 예문" rows="2" style="min-height:0;padding:8px 12px;line-height:1.55">서울 A
+부산 B</textarea></div>
+    <div class="guide-item"><h3>공백 포함 9자</h3><p>첫 줄 4자와 둘째 줄 4자에 줄바꿈 1자를 더합니다. 화면 폭이 좁아 글이 저절로 꺾이면 글자 수는 그대로입니다.</p></div>
+    <div class="guide-item"><h3>공백 제외 6자</h3><p>띄어쓰기 두 칸과 줄바꿈 하나가 빠집니다. 한글 4자와 영문 2자가 남습니다.</p></div>
+  </div>
+</section>
+
 <section class="section container" id="guide" aria-labelledby="guideTitle">
   <div class="section-head">
     <h2 id="guideTitle">글자수, 어디까지 세고 있나요?</h2>
@@ -481,6 +494,19 @@ BYTE_BODY = """<main id="main">
   </div>
 
 """ + ad("6595337008", "top") + """
+</section>
+
+<section class="section container" aria-labelledby="exampleTitle">
+  <div class="section-head">
+    <h2 id="exampleTitle">같은 9자가 왜 13B와 17B로 나올까요?</h2>
+    <p>이 계산기는 영문 두 글자, 공백 두 칸, 줄바꿈 한 번을 각각 1B로 세어 총 5B를 더합니다.</p>
+  </div>
+  <div class="guide-grid">
+    <div class="guide-item"><h3>두 줄 예문</h3><textarea readonly aria-label="복사할 두 줄 예문" rows="2" style="min-height:0;padding:8px 12px;line-height:1.55">서울 A
+부산 B</textarea></div>
+    <div class="guide-item"><h3>EUC-KR 기준 13B</h3><p>한글 4자에 2B씩 쓰면 8B입니다. 여기에 5B를 더하면 13B가 됩니다.</p></div>
+    <div class="guide-item"><h3>UTF-8 기준 17B</h3><p>한글 4자에 3B씩 쓰면 12B입니다. 여기에 5B를 더하면 17B입니다. 제출처가 줄바꿈을 다르게 셀 수 있으니 최종 입력창에서도 확인하세요.</p></div>
+  </div>
 </section>
 
 <section class="section container" id="guide" aria-labelledby="byteGuideTitle">
@@ -729,6 +755,24 @@ CV_BODY = """<main id="main">
   </div>
 
 """ + ad("6595337008", "top") + """
+</section>
+
+<section class="section container" aria-labelledby="exampleTitle">
+  <div class="section-head">
+    <h2 id="exampleTitle">여행 준비물에서 중복 줄과 빈 줄 지우기</h2>
+    <p>정리 전 목록을 복사해 위 입력창에 붙여 넣고 ‘중복 줄 제거’와 ‘빈 줄 모두 지우기’만 선택해 보세요.</p>
+  </div>
+  <div class="guide-grid">
+    <div class="guide-item"><h3>정리 전 · 5줄</h3><textarea readonly aria-label="복사할 정리 전 목록" rows="5" style="min-height:0;padding:8px 12px;line-height:1.55">충전기
+우산
+충전기
+
+물병</textarea></div>
+    <div class="guide-item"><h3>정리 후 · 3줄</h3><textarea readonly aria-label="복사할 정리 후 목록" rows="3" style="min-height:0;padding:8px 12px;line-height:1.55">충전기
+우산
+물병</textarea></div>
+    <div class="guide-item"><h3>빈 줄을 남기려면</h3><p>‘중복 줄 제거’만 선택하세요. 처음 나온 충전기는 남고 두 번째 충전기만 사라집니다. 우산과 물병 사이의 빈 줄까지 합쳐 4줄입니다.</p></div>
+  </div>
 </section>
 
 <section class="section container" aria-labelledby="cvGuideTitle">
