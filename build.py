@@ -193,7 +193,7 @@ HOME_LD = """{
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
         "공백 포함 글자수와 공백 제외 글자수 동시 계산",
-        "한글 2바이트(EUC-KR)와 3바이트(UTF-8) 바이트 계산",
+        "UTF-8 바이트 계산과 EUC-KR 추정치 비교",
         "단어수, 줄수, 200자 원고지 매수 계산",
         "예상 읽기 시간과 말하기 시간",
         "자소서 목표 글자수 게이지",
@@ -212,7 +212,7 @@ HOME_LD = """{
         {
           "@type": "Question",
           "name": "한글 한 글자는 몇 바이트인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "EUC-KR(CP949)에서는 한글 1자가 2바이트, UTF-8에서는 3바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다. 나이스 생기부처럼 바이트 제한이 있는 곳은 보통 한글 3바이트(UTF-8) 기준입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "‘가’ 한 글자는 UTF-8로 3바이트입니다. 이 도구의 EUC-KR 값은 영문 A와 같은 ASCII 문자는 1바이트, 한글 음절은 2바이트로 잡은 추정치입니다. 이모지처럼 해당 문자셋으로 표현할 수 없는 기호는 이 값으로 파일 크기를 판단하기 어렵습니다." }
         },
         {
           "@type": "Question",
@@ -243,7 +243,7 @@ HOME_BODY = """<main id="main">
 <section class="hero container">
   <span class="eyebrow">무료 · 회원가입 없음</span>
   <h1>무료 글자수 세기 – <em>붙여넣으면 바로</em> 공백·바이트까지</h1>
-  <p class="lede">자소서, 블로그, 인스타그램, 학교 과제. 글자수 맞출 때마다 다른 사이트를 찾지 마세요. 글을 붙여넣기만 하면 공백 포함·제외 글자수, 한글 바이트, 200자 원고지 매수, 읽는 시간까지 한 화면에 나옵니다. 입력한 글은 서버로 보내지 않고 브라우저 안에서만 셉니다.</p>
+  <p class="lede">자소서나 과제를 붙여 넣으면 공백 포함·제외 글자수, 바이트, 200자 원고지 매수와 읽는 시간이 나옵니다. 입력한 글은 이 브라우저에 자동 저장됩니다.</p>
   <ul class="badges">
     <li>입력 즉시 계산</li>
     <li>서버 전송 없음</li>
@@ -270,7 +270,7 @@ HOME_BODY = """<main id="main">
       <div class="stat"><span class="label">공백 제외</span><span class="value" id="statNoSpace">0<small>자</small></span></div>
       <div class="stat"><span class="label">단어수</span><span class="value" id="statWords">0<small>개</small></span></div>
       <div class="stat"><span class="label">줄수</span><span class="value" id="statLines">0<small>줄</small></span></div>
-      <div class="stat"><span class="label">바이트 (EUC-KR)</span><span class="value" id="statByteEuc">0<small>B</small></span></div>
+      <div class="stat"><span class="label">EUC-KR 추정치</span><span class="value" id="statByteEuc">0<small>B</small></span></div>
       <div class="stat"><span class="label">바이트 (UTF-8)</span><span class="value" id="statByteUtf8">0<small>B</small></span></div>
       <div class="stat"><span class="label">원고지 200자</span><span class="value" id="statManuscript">0.0<small>매</small></span></div>
       <div class="stat"><span class="label">읽기 시간</span><span class="value" id="statRead">0초</span></div>
@@ -315,7 +315,7 @@ HOME_BODY = """<main id="main">
     <a class="tool-link" href="instagram.html">
       <span class="ico" aria-hidden="true">📷</span>
       <h3>인스타·스레드 줄바꿈</h3>
-      <p>빈 줄이 사라지지 않게 점자 공백으로 바꾸고, 해시태그 30개 제한까지 같이 셉니다.</p>
+      <p>빈 줄에 점자 공백을 넣고 원본의 글자수와 해시태그 개수를 확인합니다.</p>
       <span class="more">줄바꿈 변환기 →</span>
     </a>
     <a class="tool-link" href="convert.html">
@@ -352,7 +352,7 @@ HOME_BODY = """<main id="main">
     </div>
     <div class="guide-item">
       <h3>한글 1자 = 2바이트? 3바이트?</h3>
-      <p>EUC-KR(CP949)은 한글 1자를 2바이트로, UTF-8은 3바이트로 셉니다. 영문·숫자·공백은 둘 다 1바이트입니다. 나이스 생기부와 요즘 자소서 시스템은 한글 3바이트 기준이 많아 UTF-8 숫자를 보면 됩니다.</p>
+      <p>위의 두 줄 예문은 EUC-KR 추정치로 13B, UTF-8로 17B입니다. <a href="byte.html#exampleTitle">같은 예문의 바이트 계산 과정</a>에서 한글과 공백이 각각 몇 바이트인지 확인하세요.</p>
     </div>
     <div class="guide-item">
       <h3>원고지 200자 매수</h3>
@@ -361,24 +361,21 @@ HOME_BODY = """<main id="main">
   </div>
 
   <div class="section-head" style="margin-top:26px">
-    <h2>상황별로 몇 자가 맞을까</h2>
-    <p>제출처 안내문이 있으면 그쪽이 우선입니다. 아래는 널리 쓰이는 기준입니다.</p>
+    <h2>이모지는 한 글자인데 왜 2자로 나오나요?</h2>
+    <p>이 도구는 자바스크립트 문자열의 길이인 UTF-16 코드 단위로 셉니다. 예를 들어 🙂는 한 표정으로 보이지만 2자로 집계됩니다. 목표 글자수도 공백을 포함한 이 숫자로 계산합니다.</p>
   </div>
   <div class="table-wrap">
     <table>
-      <caption class="sr-only">상황별 권장 글자수</caption>
-      <thead><tr><th>상황</th><th>기준</th><th>비고</th></tr></thead>
+      <caption class="sr-only">같은 입력의 공백 포함·제외 글자수와 UTF-8 바이트 비교</caption>
+      <thead><tr><th>입력</th><th>공백 포함</th><th>공백 제외</th><th>UTF-8</th></tr></thead>
       <tbody>
-        <tr><td>공기업·대기업 자소서</td><td class="num">500 ~ 1,000자</td><td>문항마다 다르며 공백 포함 기준이 일반적</td></tr>
-        <tr><td>나이스 세부능력·특기사항</td><td class="num">500자 (1,500B)</td><td>한글 3바이트 기준</td></tr>
-        <tr><td>나이스 진로활동</td><td class="num">700자 (2,100B)</td><td>학교별로 조금 다를 수 있음</td></tr>
-        <tr><td>인스타그램 캡션</td><td class="num">2,200자</td><td>해시태그는 30개까지</td></tr>
-        <tr><td>스레드 한 게시물</td><td class="num">500자</td><td>넘으면 이어쓰기로 분리</td></tr>
-        <tr><td>X(트위터)</td><td class="num">280자</td><td>한글은 2자당 1자로 계산되기도 함</td></tr>
-        <tr><td>블로그 검색 노출용 글</td><td class="num">1,500 ~ 3,000자</td><td>주제에 따라 다르며 길이보다 내용이 우선</td></tr>
+        <tr><td>가</td><td>1자</td><td>1자</td><td>3B</td></tr>
+        <tr><td>가 A</td><td>3자</td><td>2자</td><td>5B</td></tr>
+        <tr><td>가 🙂</td><td>4자</td><td>3자</td><td>8B</td></tr>
       </tbody>
     </table>
   </div>
+  <p class="note">제출처에서 화면에 보이는 글자 단위로 세면 결과가 달라질 수 있습니다. 제출 전에는 해당 입력창의 숫자도 확인하세요.</p>
 </section>
 
 <section class="section container" id="faq" aria-labelledby="faqTitle">
@@ -387,17 +384,17 @@ HOME_BODY = """<main id="main">
   </div>
   <div class="faq">
     <details open><summary>글자수는 공백을 포함해서 세나요?</summary><p>사이트마다 다릅니다. 자소서·보고서는 보통 공백 포함 글자수를 쓰고, 일부 공공기관과 학교 과제는 공백 제외를 씁니다. 이 사이트는 두 숫자를 동시에 보여주니 제출처 기준에 맞는 쪽을 보면 됩니다.</p></details>
-    <details><summary>한글 한 글자는 몇 바이트인가요?</summary><p>EUC-KR(CP949)에서는 한글 1자가 2바이트, UTF-8에서는 3바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다. 나이스 생기부처럼 바이트 제한이 있는 곳은 보통 한글 3바이트(UTF-8) 기준입니다.</p></details>
+    <details><summary>한글 한 글자는 몇 바이트인가요?</summary><p>‘가’ 한 글자는 UTF-8로 3바이트입니다. 이 도구의 EUC-KR 값은 영문 A와 같은 ASCII 문자는 1바이트, 한글 음절은 2바이트로 잡은 추정치입니다. 이모지처럼 해당 문자셋으로 표현할 수 없는 기호는 이 값으로 파일 크기를 판단하기 어렵습니다.</p></details>
     <details><summary>200자 원고지 매수는 어떻게 계산하나요?</summary><p>글자수를 200으로 나누면 됩니다. 공백 포함 1,000자면 5매, 1,050자면 5.25매입니다. 원고지를 실제로 넘길 때는 올림해서 6장이 필요합니다.</p></details>
     <details><summary>입력한 글이 서버에 저장되나요?</summary><p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 글은 어디로도 전송되지 않습니다. 다만 새로고침해도 글이 남도록 이 브라우저의 임시저장소(localStorage)에만 보관합니다. 지우기 버튼을 누르면 저장된 내용도 함께 지워집니다.</p></details>
     <details><summary>읽기 시간과 말하기 시간은 어떤 기준인가요?</summary><p>한국어 읽기를 분당 500자, 발표 말하기를 분당 350자로 잡고 계산합니다. 실제 시간은 글의 난이도와 말하는 속도에 따라 달라지니 대략적인 기준으로 보세요.</p></details>
     <details><summary>휴대폰에서도 쓸 수 있나요?</summary><p>네. 같은 주소를 휴대폰 브라우저로 열면 그대로 동작합니다. 카카오톡·메모 앱에서 글을 복사해 붙여넣으면 글자수가 바로 계산됩니다.</p></details>
   </div>
-  <p class="note">마지막 업데이트: %s · 모든 도구는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
+  <p class="note">모든 도구는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
 </section>
 
 <section class="container">
-""" % UPDATED + ad("2808135239", "bottom") + """
+""" + ad("2808135239", "bottom") + """
 </section>
 </main>"""
 
@@ -420,7 +417,7 @@ BYTE_LD = """{
         "나이스 생기부 세특 1,500바이트 실시간 확인",
         "행동특성 1,500바이트, 진로활동 2,100바이트 프리셋",
         "공기업 자소서 800·1,000바이트 확인",
-        "한글 3바이트(UTF-8)와 2바이트(EUC-KR) 동시 계산"
+        "UTF-8 바이트 계산과 EUC-KR 추정치 비교"
       ]
     },
     {
@@ -437,10 +434,10 @@ BYTE_BODY = """<main id="main">
 <section class="hero container">
   <span class="eyebrow">무료 · 바이트 제한 실시간 확인</span>
   <h1>무료 바이트(Byte) 계산기 – <em>1,500B·2,100B</em> 남은 양까지</h1>
-  <p class="lede">생기부 세특을 1,500바이트에 맞춰야 하는데 한글은 1자에 3바이트라 감이 안 오죠. 글을 붙여넣고 기준 바이트만 고르면 남은 바이트와 넘친 양이 바로 보입니다. 학교(나이스)와 공기업 자소서 기준을 프리셋으로 넣어 뒀습니다.</p>
+  <p class="lede">세특이나 자소서의 분량을 맞출 때 예시 버튼을 누르거나 제출처에서 안내한 바이트 수를 직접 입력하세요. 남은 양과 초과량은 UTF-8로 계산합니다. 줄바꿈 한 번은 1B로 셉니다.</p>
   <ul class="badges">
-    <li>한글 3바이트(UTF-8) 기준</li>
-    <li>2바이트(EUC-KR) 동시 표시</li>
+    <li>한글 음절 3바이트(UTF-8) 기준</li>
+    <li>EUC-KR 추정치 표시</li>
     <li>입력 내용 서버 전송 없음</li>
   </ul>
 </section>
@@ -488,7 +485,7 @@ BYTE_BODY = """<main id="main">
       <div class="stat"><span class="label">남은 바이트</span><span class="value" id="byteLeft">–</span></div>
       <div class="stat"><span class="label">글자수 (공백 포함)</span><span class="value" id="byteChars">0<small>자</small></span></div>
       <div class="stat"><span class="label">글자수 (공백 제외)</span><span class="value" id="byteNoSpace">0<small>자</small></span></div>
-      <div class="stat"><span class="label">바이트 (EUC-KR)</span><span class="value" id="byteEuc">0<small>B</small></span></div>
+      <div class="stat"><span class="label">EUC-KR 추정치</span><span class="value" id="byteEuc">0<small>B</small></span></div>
       <div class="stat"><span class="label">줄수</span><span class="value" id="byteLines">0<small>줄</small></span></div>
     </div>
   </div>
@@ -504,7 +501,7 @@ BYTE_BODY = """<main id="main">
   <div class="guide-grid">
     <div class="guide-item"><h3>두 줄 예문</h3><textarea readonly aria-label="복사할 두 줄 예문" rows="2" style="min-height:0;padding:8px 12px;line-height:1.55">서울 A
 부산 B</textarea></div>
-    <div class="guide-item"><h3>EUC-KR 기준 13B</h3><p>한글 4자에 2B씩 쓰면 8B입니다. 여기에 5B를 더하면 13B가 됩니다.</p></div>
+    <div class="guide-item"><h3>EUC-KR 추정치 13B</h3><p>한글 4자에 2B씩 쓰면 8B입니다. 여기에 5B를 더하면 13B가 됩니다.</p></div>
     <div class="guide-item"><h3>UTF-8 기준 17B</h3><p>한글 4자에 3B씩 쓰면 12B입니다. 여기에 5B를 더하면 17B입니다. 제출처가 줄바꿈을 다르게 셀 수 있으니 최종 입력창에서도 확인하세요.</p></div>
   </div>
 </section>
@@ -515,12 +512,12 @@ BYTE_BODY = """<main id="main">
   </div>
   <div class="guide-grid">
     <div class="guide-item">
-      <h3>한글 3바이트가 기준</h3>
-      <p>나이스 생기부와 대부분의 자소서 시스템은 한글 1자를 3바이트로 셉니다. 그래서 1,500바이트는 한글로 꽉 채우면 500자, 2,100바이트는 700자와 거의 같습니다. 띄어쓰기를 하면 그만큼 글자가 줄어듭니다.</p>
+      <h3>1,500B에 502자를 쓰는 예</h3>
+      <p>한글 음절 499자에 띄어쓰기 세 칸을 더하면 499 × 3 + 3 = 1,500B입니다. 한글 음절만 쓰면 500자, 이 예처럼 공백을 넣으면 총 502자가 됩니다.</p>
     </div>
     <div class="guide-item">
       <h3>줄바꿈은 1~2바이트</h3>
-      <p>이 계산기는 줄바꿈을 1바이트로 셉니다. 나이스는 줄바꿈을 2바이트로 세는 경우가 있어, 줄을 여러 번 바꿨다면 줄 수만큼 여유를 두는 편이 안전합니다.</p>
+      <p>위 예문에서 줄바꿈은 한 번입니다. 제출처가 줄바꿈 한 번을 2B로 센다면 17B에 1B를 더한 18B가 됩니다. 화면 폭 때문에 저절로 넘어간 줄은 더하지 않습니다.</p>
     </div>
     <div class="guide-item">
       <h3>넘치면 어디를 줄일까</h3>
@@ -530,8 +527,8 @@ BYTE_BODY = """<main id="main">
 
   <div class="table-wrap">
     <table>
-      <caption class="sr-only">나이스 생기부 영역별 글자수와 바이트</caption>
-      <thead><tr><th>영역</th><th>글자수</th><th>바이트</th></tr></thead>
+      <caption class="sr-only">프리셋별 예시 바이트와 한글 음절만 입력할 때의 글자수</caption>
+      <thead><tr><th>프리셋</th><th>한글만 입력</th><th>예시 기준</th></tr></thead>
       <tbody>
         <tr><td>세부능력 및 특기사항</td><td class="num">500자</td><td class="num">1,500B</td></tr>
         <tr><td>행동특성 및 종합의견</td><td class="num">500자</td><td class="num">1,500B</td></tr>
@@ -541,6 +538,7 @@ BYTE_BODY = """<main id="main">
       </tbody>
     </table>
   </div>
+  <p class="note">EUC-KR 숫자는 한글 음절을 2B로 잡은 추정치입니다. 🙂처럼 EUC-KR로 표현할 수 없는 문자가 섞인 문장은 이 값으로 파일 크기를 판단하기 어렵습니다.</p>
   <p class="note">영역별 기준은 교육청·학교 안내에 따라 조금씩 다를 수 있습니다. 입력한 기준 바이트는 직접 고칠 수 있으니 학교 안내문 숫자를 넣어 쓰세요.</p>
 </section>
 
@@ -548,8 +546,8 @@ BYTE_BODY = """<main id="main">
   <div class="section-head"><h2 id="byteFaqTitle">자주 묻는 질문</h2></div>
   <div class="faq">
     <details open><summary>1,500바이트면 한글로 몇 자인가요?</summary><p>한글만으로 채우면 500자입니다. 띄어쓰기와 영문·숫자는 1바이트라, 띄어쓰기가 많을수록 글자수는 500자보다 조금 늘어납니다.</p></details>
-    <details><summary>나이스에 붙여넣으면 왜 바이트가 다르게 보이나요?</summary><p>나이스는 줄바꿈을 2바이트로 세는 등 자체 규칙이 있습니다. 이 계산기에서 남은 바이트가 20~30B 정도 남을 때 나이스에 넣으면 대체로 통과합니다. 여유를 두고 쓰세요.</p></details>
-    <details><summary>공기업 자소서는 몇 바이트로 맞추나요?</summary><p>기관마다 다릅니다. 800바이트, 1,000바이트, 1,300바이트 등이 흔하고, 최근에는 글자수(500자·800자)로 안내하는 곳도 많습니다. 공고문의 기준을 그대로 넣고 확인하세요.</p></details>
+    <details><summary>나이스에 붙여넣으면 왜 바이트가 다르게 보이나요?</summary><p>줄바꿈이나 특수문자를 세는 방식이 다를 수 있습니다. 먼저 위 두 줄 예문을 넣어 각각의 결과를 비교하고 최종 분량은 실제 제출 화면에서 확인하세요.</p></details>
+    <details><summary>공기업 자소서는 몇 바이트로 맞추나요?</summary><p>공고의 단위가 ‘800바이트’라면 기준 칸에 800을 입력하세요. ‘공백 포함 800자’라면 <a href="/#goalInput">목표 글자수</a>를 800자로 맞추세요.</p></details>
   </div>
 </section>
 
@@ -574,9 +572,9 @@ IG_LD = """{
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
-        "빈 줄을 점자 공백으로 바꿔 인스타그램에서도 줄바꿈 유지",
-        "해시태그 개수 30개 제한 카운터",
-        "캡션 2,200자 제한 확인",
+        "빈 줄을 점자 공백으로 변환",
+        "원본의 해시태그 개수 확인",
+        "원본의 캡션 글자수 확인",
         "변환본과 원본 각각 원클릭 복사"
       ]
     },
@@ -593,10 +591,10 @@ IG_LD = """{
 IG_BODY = """<main id="main">
 <section class="hero container">
   <span class="eyebrow">무료 · 인스타그램·스레드</span>
-  <h1>무료 인스타 줄바꿈 변환기 – <em>빈 줄 안 붙게</em> + 해시태그 30개</h1>
-  <p class="lede">인스타그램에 정성껏 줄을 바꿔 썼는데 올리면 빈 줄이 사라져 답답했죠. 빈 줄을 보이지 않는 점자 공백(⠀)으로 바꾸면 그 간격이 그대로 유지됩니다. 캡션 2,200자와 해시태그 30개 제한도 옆에서 같이 셉니다.</p>
+  <h1>인스타 줄바꿈 변환기 – <em>빈 줄에 점자 공백 넣기</em></h1>
+  <p class="lede">인스타그램이나 스레드에 쓸 글을 붙여 넣으세요. 글자가 없는 줄과 공백만 있는 줄을 점자 공백(⠀) 한 글자로 바꿉니다. 원본과 변환본을 따로 복사해 비교할 수 있습니다.</p>
   <ul class="badges">
-    <li>빈 줄 그대로 유지</li>
+    <li>빈 줄 자동 변환</li>
     <li>해시태그 개수 카운터</li>
     <li>변환본·원본 따로 복사</li>
   </ul>
@@ -618,12 +616,13 @@ IG_BODY = """<main id="main">
     </div>
 
     <div class="stats">
-      <div class="stat is-key"><span class="label">캡션 글자수</span><span class="value" id="igChar">0 / 2,200자</span></div>
+      <div class="stat is-key"><span class="label">원본 글자수</span><span class="value" id="igChar">0 / 2,200자</span></div>
       <div class="stat"><span class="label">해시태그</span><span class="value" id="igTags">0 / 30개</span></div>
     </div>
 
+    <p class="note">2,200자와 30개는 이 도구에서 비교용으로 표시하는 숫자입니다. 게시 가능한 분량과 해시태그 수는 앱의 작성 화면에서 확인하세요.</p>
     <div class="preview">
-      <div class="preview-head"><span aria-hidden="true">📷</span> 인스타그램에 이렇게 보여요</div>
+      <div class="preview-head"><span aria-hidden="true">📷</span> 변환본 미리보기</div>
       <div class="preview-body" id="igPreview"><span class="ph">왼쪽에 글을 붙여넣으면 변환된 모습이 여기에 보여요.</span></div>
     </div>
     <div id="igTagList" class="tag-list"></div>
@@ -643,11 +642,11 @@ IG_BODY = """<main id="main">
     </div>
     <div class="guide-item">
       <h3>2. 변환본 복사</h3>
-      <p>‘변환본 복사’를 누른 뒤 인스타그램 앱을 열어 캡션에 붙여넣으면 됩니다. 줄 간격이 그대로 남습니다.</p>
+      <p>‘변환본 복사’를 누르고 캡션에 붙여 넣으세요. 점자 공백이 네모로 보인다면 ‘원본 복사’로 바꿔 보세요.</p>
     </div>
     <div class="guide-item">
-      <h3>3. 해시태그 30개 확인</h3>
-      <p>해시태그가 30개를 넘으면 인스타그램이 게시를 막거나 일부를 지웁니다. 카운터가 빨개지면 덜어내세요.</p>
+      <h3>3. 해시태그 목록 확인</h3>
+      <p>이 도구는 # 뒤에 공백 없이 이어지는 내용을 셉니다. 예를 들어 #산책 #산책은 같은 말이어도 두 번 집계합니다.</p>
     </div>
   </div>
   <p class="note">점자 공백(⠀, U+2800)은 화면에는 빈칸처럼 보이지만 실제로는 글자입니다. 그래서 캡션 글자수에 포함되고, 복사한 곳에 따라 빈 사각형으로 보일 수도 있습니다. 줄 간격이 꼭 필요할 때만 쓰세요.</p>
@@ -656,9 +655,9 @@ IG_BODY = """<main id="main">
 <section class="section container" id="faq" aria-labelledby="igFaqTitle">
   <div class="section-head"><h2 id="igFaqTitle">자주 묻는 질문</h2></div>
   <div class="faq">
-    <details open><summary>인스타그램에서 빈 줄이 사라지는 이유는?</summary><p>인스타그램이 연속된 줄바꿈을 하나로 합쳐서 표시하기 때문입니다. 빈 줄 자리에 공백 문자를 넣어 두면 ‘빈 줄’이 아니라 ‘공백이 있는 줄’이 되어 사라지지 않습니다.</p></details>
-    <details><summary>스레드에서도 되나요?</summary><p>네. 스레드도 같은 방식으로 줄 간격이 유지됩니다. 다만 스레드는 한 게시물 500자 제한이 있으니 글자수를 함께 보세요.</p></details>
-    <details><summary>해시태그는 몇 개까지 붙일 수 있나요?</summary><p>인스타그램은 한 게시물에 30개까지 허용합니다. 30개를 넘으면 게시가 거절되거나 일부가 잘릴 수 있어, 10~20개로 핵심만 남기는 편이 노출에 유리합니다.</p></details>
+    <details open><summary>변환 후에는 몇 글자가 되나요?</summary><p>첫 줄에 ‘봄’, 둘째 줄은 빈 줄, 셋째 줄에 ‘산책’을 쓰면 원본은 줄바꿈 두 번을 포함해 5자입니다. 빈 줄에 점자 공백을 넣은 변환본은 6자입니다. 변환본을 복사한 뒤 <a href="/#textInput">글자수 세기</a>에서 비교할 수 있습니다.</p></details>
+    <details><summary>스레드에서도 되나요?</summary><p>같은 방식으로 붙여 넣을 수 있습니다. 글꼴이나 앱에 따라 간격이 달라질 수 있으니 게시 전에 확인하세요.</p></details>
+    <details><summary>빈 줄을 없애고 싶을 때는 어떻게 하나요?</summary><p>점자 공백을 넣기 전 원본을 <a href="convert.html#cvInput">텍스트 정리 변환기</a>에 붙여 넣고 ‘빈 줄 모두 지우기’를 선택하세요.</p></details>
   </div>
 </section>
 
@@ -734,8 +733,8 @@ CV_BODY = """<main id="main">
       <div class="opt-group">
         <h3>변환</h3>
         <label><input type="checkbox" id="optStripHtml"> HTML 태그 제거</label>
-        <label><input type="checkbox" id="optNewlineToComma"> 줄바꿈 → 쉼표</label>
-        <label><input type="checkbox" id="optCommaToNewline"> 쉼표 → 줄바꿈</label>
+        <label><input type="checkbox" id="optNlComma"> 줄바꿈 → 쉼표</label>
+        <label><input type="checkbox" id="optCommaNl"> 쉼표 → 줄바꿈</label>
         <label><input type="checkbox" id="optNumbering"> 줄마다 번호 붙이기</label>
         <label><input type="radio" name="cvCase" value="none" checked> 대소문자 그대로</label>
         <label><input type="radio" name="cvCase" value="upper"> 대문자로</label>
@@ -790,7 +789,7 @@ CV_BODY = """<main id="main">
     </div>
     <div class="guide-item">
       <h3>줄바꿈 ↔ 쉼표 바꾸기</h3>
-      <p>메일 주소나 태그 목록을 한 줄로 붙일 때 ‘줄바꿈 → 쉼표’, 반대로 다시 목록으로 만들 때 ‘쉼표 → 줄바꿈’을 켜세요.</p>
+      <p>‘줄바꿈 → 쉼표’를 선택하면 두 줄로 쓴 서울과 부산이 ‘서울, 부산’으로 합쳐집니다. 목록으로 나눌 때는 ‘쉼표 → 줄바꿈’만 선택하세요. 두 방향 중 한 가지씩 쓰면 됩니다.</p>
     </div>
   </div>
 </section>
@@ -817,7 +816,7 @@ ABOUT_BODY = """<main id="main">
   <div class="guide-grid">
     <div class="guide-item">
       <h3>글자수 세기</h3>
-      <p>공백 포함·제외 글자수, 단어수, 줄수, EUC-KR·UTF-8 바이트, 200자 원고지 매수, 읽기·말하기 시간을 한 화면에 보여줍니다.</p>
+      <p>공백 포함·제외 글자수, 단어수, 줄수, EUC-KR 추정치와 UTF-8 바이트, 200자 원고지 매수, 읽기·말하기 시간을 한 화면에 보여줍니다.</p>
     </div>
     <div class="guide-item">
       <h3>바이트 계산기</h3>
@@ -825,7 +824,7 @@ ABOUT_BODY = """<main id="main">
     </div>
     <div class="guide-item">
       <h3>인스타 줄바꿈·텍스트 정리</h3>
-      <p>빈 줄을 점자 공백으로 바꿔 줄 간격을 유지하고, 해시태그 30개를 셉니다. 복사한 글의 빈 줄·중복 줄·태그도 정리합니다.</p>
+      <p>빈 줄에 점자 공백을 넣고 원본의 해시태그 개수를 셉니다. 복사한 글의 빈 줄·중복 줄·태그도 정리합니다.</p>
     </div>
   </div>
 
@@ -872,21 +871,21 @@ PRIVACY_BODY = """<main id="main">
 PAGES = {
     "index.html": page(
         "무료 글자수 세기 – 공백 포함·제외·바이트·원고지 매수 한 번에 | 글자수 상자",
-        "가입 없이 무료로 글자수를 셉니다. 공백 포함·제외 글자수, 한글 2바이트(EUC-KR)·3바이트(UTF-8), 단어수, 줄수, 200자 원고지 매수, 읽기·말하기 시간까지 붙여넣기 한 번에. 자소서 목표 글자수 게이지와 자동 임시저장 포함.",
+        "가입 없이 무료로 글자수를 셉니다. 공백 포함·제외 글자수, UTF-8 바이트와 EUC-KR 추정치, 단어수, 줄수, 200자 원고지 매수, 읽기·말하기 시간까지 붙여넣기 한 번에. 자소서 목표 글자수 게이지와 자동 임시저장 포함.",
         "/",
         "글자수 세기, 무료 글자수, 글자수 세는 법, 공백 제외 글자수, 바이트 계산, 원고지 매수, 자소서 글자수, 글자수 카운터",
         HOME_LD, HOME_BODY, "home"),
     "byte.html": page(
         "무료 바이트 계산기 – 생기부 세특 1500B·자소서 바이트 실시간 | 글자수 상자",
-        "무료 바이트 계산기. 나이스 세부능력·특기사항 1,500B, 행동특성 1,500B, 진로활동 2,100B와 공기업 자소서 800·1,000바이트를 붙여넣기만 하면 남은 바이트까지 바로 확인합니다. 한글 3바이트(UTF-8)와 2바이트(EUC-KR) 동시 계산.",
+        "세특 1,500B, 진로활동 2,100B, 자소서 800B 등 예시 기준을 고르거나 직접 입력해 남은 UTF-8 바이트를 확인하세요. 띄어쓰기와 줄바꿈이 결과에 미치는 차이도 예문으로 보여 드립니다.",
         "/byte.html",
         "바이트 계산기, 무료 바이트 계산, 생기부 바이트, 세특 1500바이트, 진로활동 2100바이트, 자소서 바이트, 한글 3바이트, 나이스 글자수",
         BYTE_LD, BYTE_BODY, "byte"),
     "instagram.html": page(
-        "무료 인스타 줄바꿈 변환기 – 빈 줄 안 붙게 + 해시태그 30개 카운터 | 글자수 상자",
-        "인스타그램·스레드에 올리면 사라지는 빈 줄을 점자 공백으로 바꿔 그대로 유지합니다. 무료로 쓰고, 캡션 2,200자와 해시태그 30개 제한도 함께 셉니다. 변환본·원본 원클릭 복사.",
+        "인스타 줄바꿈 변환기 – 빈 줄에 점자 공백 넣기 | 글자수 상자",
+        "인스타그램·스레드에서 쓸 글의 빈 줄에 점자 공백을 넣습니다. 원본의 글자수와 해시태그 개수를 확인하고 변환본과 원본을 따로 복사할 수 있습니다.",
         "/instagram.html",
-        "인스타 줄바꿈, 인스타그램 빈줄, 줄바꿈 공백 변환, 해시태그 30개, 인스타 캡션 글자수, 스레드 줄바꿈, 점자 공백",
+        "인스타 줄바꿈, 인스타그램 빈줄, 줄바꿈 공백 변환, 해시태그 개수, 인스타 캡션 글자수, 스레드 줄바꿈, 점자 공백",
         IG_LD, IG_BODY, "instagram"),
     "convert.html": page(
         "무료 텍스트 변환기 – 빈 줄·중복 줄 정리, HTML 태그 제거, 대소문자 | 글자수 상자",
@@ -938,14 +937,15 @@ for name, html in PAGES.items():
         f.write(html)
     print("wrote", name, len(html))
 
+# 본문·표제 등 주요 변경이 확인된 페이지만 실제 공개일을 기록한다.
 SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://text.niceluckydays.com/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://text.niceluckydays.com/byte.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://text.niceluckydays.com/instagram.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://text.niceluckydays.com/convert.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://text.niceluckydays.com/about.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://text.niceluckydays.com/privacy.html</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://text.niceluckydays.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://text.niceluckydays.com/byte.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://text.niceluckydays.com/instagram.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://text.niceluckydays.com/convert.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://text.niceluckydays.com/about.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://text.niceluckydays.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
 """
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
